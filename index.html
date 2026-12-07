@@ -3,123 +3,150 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Calculator</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
-  <body class="flex justify-center items-center h-screen bg-neutral-800">
-    <section class="bg-black h-130 w-[400px] rounded-lg shadow-md p-6">
-      <h1 class="text-2xl font-bold text-white mb-4">Calculator</h1>
+  <body class="flex flex-col h-screen overflow-hidden bg-neutral-900 text-white antialiased">
 
-      <div
-        id="canvas"
-        class="w-full h-[100px] block bg-slate-700 text-3xl pl-10 pt-10 text-white rounded-lg"
-      >lnkasldknasldk</div>
-      <button id="clear_btn"
-        class="mt-5 w-20 bg-zinc-600 hover:bg-zinc-500 text-white font-bold py-2 px-4 rounded"
-      >
-        CLR
-      </button>
-      <button
-        class="mt-5 w-20 bg-zinc-600 hover:bg-zinc-500 text-white font-bold py-2 px-4 rounded"
-      >
-        AC
-      </button>
-      <button id="percent_btn"
-        class="mt-5 w-20 bg-zinc-600 hover:bg-zinc-500 text-white font-bold py-2 px-4 rounded"
-      >
-        %
-      </button>
-      <button id="divide_btn"
-        class="mt-5 w-20 bg-amber-500 hover:bg-amber-400 text-white font-bold py-2 px-4 rounded"
-      >
-        /
-      </button>
-        <br>
-      <button id="7"
-        class="bg-zinc-800 hover:bg-zinc-700 w-20 text-white font-bold py-2 px-4 rounded"
-      >
-        7
-      </button>
-      <button id="8"
-        class="bg-zinc-800 hover:bg-zinc-700 w-20 text-white font-bold py-2 px-4 rounded"
-      >
-        8
-      </button>
+    <nav class="w-full h-16 shrink-0 bg-zinc-950/90 backdrop-blur border-b border-zinc-800 px-8 flex justify-between items-center">
+      <div class="text-xl font-bold tracking-wide flex items-center gap-2">
+        CalcApp
+      </div>
+      <ul class="flex gap-8 text-sm font-medium text-zinc-400">
+<li>
+  <a href="#" class="text-white bg-amber-500/80 border border-amber-500/80 hover:border-amber-400  hover:text-slate-900 px-3.5 py-1.5 rounded-lg transition">
+    Calculator
+  </a>
+</li>        <li><a href="./BMI-Calculator/index.html" class="text-white hover:text-amber-400 transition">BMI Calculator</a></li>
+        <li><a href="#" class="text-white hover:text-amber-400 transition">History</a></li>
+      </ul>
+    </nav>
 
-      <button id ="9"
-        class="bg-zinc-800 hover:bg-zinc-700 w-20 text-white font-bold py-2 px-4 rounded"
-      >
-        9
-      </button>
-      <button id="multiply_btn"
-        class="mt-5 bg-amber-500 w-20 hover:bg-amber-400 text-white font-bold py-2 px-4 rounded"
-      >
-        *
-      </button>
-      <br>
-      <button id="4"
-        class="mt-5 bg-zinc-800 hover:bg-zinc-700 w-20 text-white font-bold py-2 px-4 rounded"
-      >
-        4
-      </button>
-      <button id="5"
-        class="mt-5 bg-zinc-800 hover:bg-zinc-700 w-20 text-white font-bold py-2 px-4 rounded"
-      >
-        5
-      </button>
-      <button id="6"
-        class="mt-5 bg-zinc-800 hover:bg-zinc-700 w-20 text-white font-bold py-2 px-4 rounded"
-      >
-        6
-      </button>
-      <button id="subtract_btn"
-        class="mt-5 bg-amber-500 w-20 hover:bg-amber-400 text-white font-bold py-2 px-4 rounded"
-      >
-        -
-      </button>
-      <br>
-      <button id ="1"
-        class="mt-5 bg-zinc-800 hover:bg-zinc-700 w-20 text-white font-bold py-2 px-4 rounded"
-      >
-        1
-      </button>
-      <button id="2"
-        class="mt-5 bg-zinc-800 hover:bg-zinc-700 w-20 text-white font-bold py-2 px-4 rounded"
-      >
-        2
-      </button>
-      <button id="3"
-        class="mt-5 bg-zinc-800 hover:bg-zinc-700 w-20 text-white font-bold py-2 px-4 rounded"
-      >
-        3
-      </button>
-      <button id="add_btn"
-        class="mt-5 bg-amber-500 w-20 hover:bg-amber-400 text-white font-bold py-2 px-4 rounded"
-      >
-        +
-      </button>
-      <button
-        class="mt-5 w-20 bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-2 px-4 rounded"
-      >
-        +=
-      </button>
-      <button id="0"
-        class="mt-5 w-20 bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-2 px-4 rounded"
-      >
-        0
-      </button>
-      <button
-        class="mt-5 w-20 bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-2 px-4 rounded"
-      >
-        .
-      </button>
-      <button id="equal_btn"
-        class="mt-5 w-20 bg-amber-500 hover:bg-amber-400 text-white font-bold py-2 px-4 rounded"
-      >
-        =
-      </button>
-    </section>
+    <main class="flex-1 flex justify-center items-center p-4 overflow-hidden">
+      <section class="bg-zinc-950 border border-zinc-800 w-full max-w-[460px] h-[600px] flex flex-col rounded-3xl shadow-2xl p-7">
+        <div class="flex justify-between items-center mb-4 shrink-0">
+          <h1 class="text-xl font-semibold text-zinc-300 tracking-wide">Calculator</h1>
+          <span class="text-xs uppercase tracking-widest text-zinc-500 font-semibold">DEG</span>
+        </div>
+
+        <div
+          id="canvas"
+          class="w-full h-28 shrink-0 bg-zinc-900 border border-zinc-800/80 rounded-2xl px-6 py-4 mb-5 flex items-end justify-end text-5xl font-light tracking-tight text-white overflow-hidden shadow-inner"
+        ></div>
+
+        <div class="flex-1 grid grid-cols-4 grid-rows-5 gap-3 text-xl font-semibold">
+          <button id="clear_btn"
+            class="h-full bg-zinc-700 hover:bg-zinc-600 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            CLR
+          </button>
+          <button id="ac_btn"
+            class="h-full bg-zinc-700 hover:bg-zinc-600 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            AC
+          </button>
+          <button id="percent_btn"
+            class="h-full bg-zinc-700 hover:bg-zinc-600 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            %
+          </button>
+          <button id="divide_btn"
+            class="h-full bg-amber-500 hover:bg-amber-400 active:scale-95 text-white text-2xl rounded-2xl transition cursor-pointer shadow-md shadow-amber-500/10"
+          >
+            /
+          </button>
+
+          <!-- Row 2 -->
+          <button id="7"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            7
+          </button>
+          <button id="8"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            8
+          </button>
+          <button id="9"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            9
+          </button>
+          <button id="multiply_btn"
+            class="h-full bg-amber-500 hover:bg-amber-400 active:scale-95 text-white text-2xl rounded-2xl transition cursor-pointer shadow-md shadow-amber-500/10"
+          >
+            *
+          </button>
+
+          <!-- Row 3 -->
+          <button id="4"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            4
+          </button>
+          <button id="5"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            5
+          </button>
+          <button id="6"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            6
+          </button>
+          <button id="subtract_btn"
+            class="h-full bg-amber-500 hover:bg-amber-400 active:scale-95 text-white text-2xl rounded-2xl transition cursor-pointer shadow-md shadow-amber-500/10"
+          >
+            -
+          </button>
+
+          <!-- Row 4 -->
+          <button id="1"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            1
+          </button>
+          <button id="2"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            2
+          </button>
+          <button id="3"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            3
+          </button>
+          <button id="add_btn"
+            class="h-full bg-amber-500 hover:bg-amber-400 active:scale-95 text-white text-2xl rounded-2xl transition cursor-pointer shadow-md shadow-amber-500/10"
+          >
+            +
+          </button>
+
+          <!-- Row 5 -->
+          <button id="plus_minus_btn"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            +/-
+          </button>
+          <button id="0"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            0
+          </button>
+          <button id="decimal_btn"
+            class="h-full bg-zinc-800/90 hover:bg-zinc-700 active:scale-95 text-white rounded-2xl transition cursor-pointer"
+          >
+            .
+          </button>
+          <button id="equal_btn"
+            class="h-full bg-amber-500 hover:bg-amber-400 active:scale-95 text-white text-2xl rounded-2xl transition cursor-pointer shadow-md shadow-amber-500/10"
+          >
+            =
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
   </body>
-
-  <script src="script.js"></script>
 </html>
