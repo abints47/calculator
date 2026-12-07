@@ -1,199 +1,102 @@
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
 
-let expression = "";
+let canvas = document.getElementById("canvas")
+let clr = document.getElementById("clear_btn")
+let percent = document.getElementById("percent_btn")
+let divide = document.getElementById("divide_btn")
+let multiply = document.getElementById("multiply_btn")
+let subtract = document.getElementById("subtract_btn")
+let add = document.getElementById("add_btn")
+let equal = document.getElementById("equal_btn")
 
-function draw() {
-  canvas.width = canvas.clientWidth;
-  canvas.height = canvas.clientHeight;
+canvas.innerHTML = "Enter a num"
 
-  ctx.fillStyle = "white";
-  ctx.font = "bold 36px sans-serif";
-  ctx.textAlign = "right";
-  ctx.textBaseline = "middle";
 
-  ctx.fillText(expression || "0", canvas.width - 20, canvas.height / 2);
-}
+let buttons = document.querySelector("section")
 
-function lastChar() {
-  return expression.slice(-1);
-}
+let inputValue = "";
 
-function isOperator(ch) {
-  return "+-*/".includes(ch);
-}
 
-function clearError() {
-  if (expression === "Error") {
-    expression = "";
-  }
-}
+let firstNum = "";
+let operator = "";
+let lastNum = "";
 
-function inputDigit(digit) {
-  clearError();
-  expression += digit;
-  draw();
-}
+buttons.addEventListener("click", (event)=>{
+    if (event.target.tagName !== "BUTTON") return;
 
-function inputDecimal() {
-  clearError();
+    let clicked = event.target.textContent.trim();
 
-  const currentNumber = expression.split(/[+\-*/]/).pop();
 
-  if (currentNumber.includes(".")) return;
-
-  if (currentNumber === "") {
-    expression += "0";
-  }
-
-  expression += ".";
-  draw();
-}
-
-function inputOperator(op) {
-  clearError();
-
-  if (expression === "") return;
-
-  if (isOperator(lastChar()) || lastChar() === ".") {
-    expression = expression.slice(0, -1) + op;
-  } else {
-    expression += op;
-  }
-
-  draw();
-}
-
-function percent() {
-  clearError();
-
-  const match = expression.match(/(\d*\.?\d+)$/);
-  if (!match) return;
-
-  const number = match[1];
-  const rest = expression.slice(0, -number.length);
-
-  expression = rest + String(Number(number) / 100);
-  draw();
-}
-
-function clearEntry() {
-  if (expression === "Error") {
-    clearAll();
-    return;
-  }
-
-  expression = expression.slice(0, -1);
-  draw();
-}
-
-function clearAll() {
-  expression = "";
-  draw();
-}
-
-function calculate() {
-  let expr = expression;
-  while (expr !== "" && isOperator(expr.slice(-1))) {
-    expr = expr.slice(0, -1);
-  }
-
-  if (expr === "") return;
-
-  const result = evaluate(expr);
-
-  if (result === null) {
-    expression = "Error";
-  } else {
-    expression = String(result);
-  }
-
-  draw();
-}
-
-function evaluate(expr) {
-  const tokens = expr.match(/(\d+\.?\d*|\.\d+|[+\-*/])/g);
-  if (!tokens) return null;
-
-  const stack = [Number(tokens[0])];
-
-  for (let i = 1; i < tokens.length; i += 2) {
-    const op = tokens[i];
-    const value = Number(tokens[i + 1]);
-
-    if (Number.isNaN(value)) return null;
-
-    if (op === "*") {
-      stack.push(stack.pop() * value);
-    } else if (op === "/") {
-      if (value === 0) return null;
-      stack.push(stack.pop() / value);
-    } else {
-      stack.push(op === "-" ? -value : value);
+     if(clicked === 'AC'){
+        firstNum = ""
+        lastNum = ""
+        operator = ""
+        canvas.innerHTML = "0"
+        return
     }
-  }
 
-  const total = stack.reduce((sum, n) => sum + n, 0);
+    if(clicked === 'CLR'){
+        firstNum = ""
+        lastNum = ""
+        operator = ""
+        canvas.innerHTML = "0"
+        return
+    }
 
-  if (!Number.isFinite(total)) return null;
+    if(["+", "-", "*","/", "%"].includes(clicked)){
+        if(firstNum != ""){
+            operator = clicked;
+            canvas.innerHTML = `<span style="color: orange;">${firstNum}</span> ${operator}` ;
+        }
+        return
+    }
+    
+    if(clicked === "="){
+        if(firstNum === "" | operator === "" | lastNum === "")
+            return;
 
-  return Math.round(total * 1e10) / 1e10;
-}
+    let num1 = parseFloat(firstNum);
+    let num2 = parseFloat(lastNum);
+    let result = 0;
 
-function handleButton(value) {
-  switch (value) {
-    case "AC":
-      clearAll();
-      break;
+    switch(operator){
+        case '+':
+            result = num1 + num2;
+            break;
+        case "-":
+            result = num1 - num2;
+            break;
+        case "/":
+            result = num1 / num2;
+            break;
+        case "*":
+            result = num1 *  num2;
+            break;
+        case "%":
+            result = num1 % num2;
+            break;
+        default :
+            return; 
+    }
 
-    case "CLR":
-      clearEntry();
-      break;
+        firstNum = result  === "ERROR" ? "" : result.toString();
 
-    case "%":
-      percent();
-      break;
+        console.log(result);
+        canvas.innerHTML = `<span style = "color: orange">${result}</span>`;
+        operator = "";
+        lastNum = "";
+        return;
+    }
 
-    case "/":
-      inputOperator("/");
-      break;
+    if(operator === ""){
+        firstNum += clicked;
+        console.log(firstNum);
+        canvas.innerHTML = `<span style="color: orange;">${firstNum}</span>` ;
+    }else{
+        lastNum += clicked;
+        console.log(lastNum);
+        canvas.innerHTML =  `<span style="color: orange;">${firstNum} ${operator} ${lastNum} </span>`;
+    }
 
-    case "x":
-      inputOperator("*");
-      break;
 
-    case "-":
-      inputOperator("-");
-      break;
-
-    case "+":
-      inputOperator("+");
-      break;
-
-    case "=":
-      calculate();
-      break;
-
-    case "+=":
-      calculate();
-      break;
-
-    case ".":
-      inputDecimal();
-      break;
-
-    default:
-      if (/^\d$/.test(value)) {
-        inputDigit(value);
-      }
-      break;
-  }
-}
-
-document.querySelectorAll("section button").forEach((button) => {
-  button.addEventListener("click", () => {
-    handleButton(button.textContent.trim());
-  });
-});
-
-window.addEventListener("load", draw);
+    console.log(inputValue);
+})
